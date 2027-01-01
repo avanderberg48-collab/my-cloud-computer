@@ -1,0 +1,8 @@
+src/com/example/hello/MainActivity.java:20: error: variable tts might not have been initialized
+                tts.setLanguage(Locale.ENGLISH);
+                ^
+1 error
+javac produced no classes
+--- inhoud ---
+unzip:  cannot find or open files/HelloCloud.apk, files/HelloCloud.apk.zip or files/HelloCloud.apk.ZIP.
+exit=0
