@@ -36,6 +36,8 @@ jobs:
         run: |
           set +e
           echo "${{ github.event.inputs.cmd_b64 }}" | base64 -d > /tmp/cmd.sh
+          export ANDROID_SDK_ROOT=/home/runner/android-sdk
+          if grep -qi 'apk' /tmp/cmd.sh; then bash tools/toolchain.sh >> /tmp/toolchain.log 2>&1; fi
           bash /tmp/cmd.sh > "out/${{ github.event.inputs.job }}.txt" 2>&1
           echo "exit=$?" >> "out/${{ github.event.inputs.job }}.txt"
       - name: Keep every file safe
