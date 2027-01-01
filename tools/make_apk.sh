@@ -7,6 +7,8 @@ SDK="${ANDROID_SDK_ROOT:-/home/runner/android-sdk}"
 export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}}"
 export PATH="$JAVA_HOME/bin:$PATH"
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+case "$OUT" in /*) ;; *) OUT="$(pwd)/$OUT" ;; esac
+mkdir -p "$(dirname "$OUT")" 2>/dev/null
 BT="$SDK/build-tools/34.0.0"
 PLAT="$SDK/platforms/android-34"
 fail() { echo "APK BUILD FAILED: $1"; exit 1; }
