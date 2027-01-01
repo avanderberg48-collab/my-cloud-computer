@@ -1,0 +1,2 @@
+Blank APK created
+exit=0
