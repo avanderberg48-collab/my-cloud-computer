@@ -1,0 +1,11 @@
+--- inteken ---
+{"ok": true, "steps": [{"fill": "Username", "ok": true}, {"fill": "Password", "ok": true}, {"click": "Login", "ok": true}], "downloads": [], "url": "https://the-internet.herokuapp.com/secure", "title": "The Internet", "page_text": "Skip to content\n You logged into a secure area!\n\u00d7\nSecure Area\nWelcome to the Secure Area. When you are done click logout below.\n\nLogged in as tomsmith\n\nLogout\nPowered by Elemental Selenium and Sauce Labs"}
+
+/tmp/cmd.sh: line 5: ---: command not found
+{"ok": true, "steps": [{"download": "some-file.txt", "ok": true, "file": "files/some-file.txt"}], "downloads": [{"file": "files/some-file.txt", "bytes": 307}], "url": "https://the-internet.herokuapp.com/download", "title": "The Internet", "page_text": "Skip to content\nFile Downloader\n1102__________.png\n25-thu.txt\n3251cf3a3412f53f339e42cac2134093.jpg\nA_img.png\nG_doc_v1.txt\nG_doc_v2.txt\nImag
+/tmp/cmd.sh: line 8: ---: command not found
+total 20
+-rw-r--r-- 1 runner runner 8619 Jan  1 17:05 HelloCloud.apk
+-rw-r--r-- 1 runner runner   21 Jan  1 17:05 adrian_test.txt
+-rw-r--r-- 1 runner runner  307 Jan  1 17:06 some-file.txt
+exit=0
