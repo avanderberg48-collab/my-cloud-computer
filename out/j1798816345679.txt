@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import zipfile; zipfile.Info(); print("Created blank test environment")
+                    ^^^^^^^^^^^^
+AttributeError: module 'zipfile' has no attribute 'Info'
+exit=1
