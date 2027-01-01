@@ -6,6 +6,7 @@ PROJ="$1"; OUT="$2"
 SDK="${ANDROID_SDK_ROOT:-/home/runner/android-sdk}"
 export JAVA_HOME="${JAVA_HOME_17_X64:-${JAVA_HOME:-/usr/lib/jvm/java-17-openjdk-amd64}}"
 export PATH="$JAVA_HOME/bin:$PATH"
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 BT="$SDK/build-tools/34.0.0"
 PLAT="$SDK/platforms/android-34"
 fail() { echo "APK BUILD FAILED: $1"; exit 1; }
@@ -36,7 +37,7 @@ echo "step 4/7 package"
 cp build/base.apk build/unsigned.apk || fail "copy base apk"
 (cd build && zip -qj unsigned.apk dex/classes.dex) || fail "zip classes.dex into apk"
 echo "step 5/7 signing key"
-KS="$(dirname "$0")/debug.keystore"
+KS="$SCRIPT_DIR/debug.keystore"
 if [ ! -f "$KS" ]; then
   keytool -genkeypair -keystore "$KS" -storepass android -keypass android -alias androiddebugkey \
     -dname "CN=My Cloud Debug,O=My Cloud,C=ZA" -keyalg RSA -keysize 2048 -validity 10000 || fail "keytool could not make a signing key"
