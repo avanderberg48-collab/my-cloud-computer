@@ -1,0 +1,5 @@
+1318
+/usr/bin/firefox
+/usr/bin/google-chrome
+/usr/bin/chromium-browser
+exit=0
