@@ -5,8 +5,8 @@ on:
       job:
         description: job id
         required: true
-      cmd:
-        description: command to run
+      cmd_b64:
+        description: base64 command
         required: true
 permissions:
   contents: write
@@ -16,14 +16,17 @@ jobs:
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          set +e
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Execute
         run: |
           set +e
           mkdir -p out
-          printf '%s' "${{ github.event.inputs.cmd }}" > /tmp/cmd.sh
+          echo "${{ github.event.inputs.cmd_b64 }}" | base64 -d > /tmp/cmd.sh
           bash /tmp/cmd.sh > "out/${{ github.event.inputs.job }}.txt" 2>&1
-          code=$?
-          echo "exit=$code" >> "out/${{ github.event.inputs.job }}.txt"
+          echo "exit=$?" >> "out/${{ github.event.inputs.job }}.txt"
       - name: Save result
         run: |
           git config user.email "mycloud@users.noreply.github.com"
