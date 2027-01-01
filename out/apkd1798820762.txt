@@ -1,0 +1,12 @@
+step 1/7 resources
+step 2/7 compile java
+step 3/7 dex
+step 4/7 package
+step 5/7 signing key
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+	for: CN=My Cloud Debug, O=My Cloud, C=ZA
+keytool error: java.io.FileNotFoundException: tools/debug.keystore (No such file or directory)
+APK BUILD FAILED: keytool could not make a signing key
+--- inhoud ---
+unzip:  cannot find or open files/HelloCloud.apk, files/HelloCloud.apk.zip or files/HelloCloud.apk.ZIP.
+exit=0
