@@ -1,0 +1,4 @@
+quotes work: it's fine
+4
+/usr/bin/ffmpeg
+exit=0
