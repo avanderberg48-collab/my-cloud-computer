@@ -1,0 +1,2 @@
+/tmp/cmd.sh: line 1: smart_reader/app/src/main/res/layout/activity_main.xml: No such file or directory
+exit=1
