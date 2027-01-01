@@ -1,0 +1,2 @@
+/tmp/cmd.sh: line 1: cd: smart_reader: No such file or directory
+exit=1
