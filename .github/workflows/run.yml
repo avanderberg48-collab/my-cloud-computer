@@ -31,7 +31,7 @@ jobs:
         run: |
           git config user.email "mycloud@users.noreply.github.com"
           git config user.name "My Cloud"
-          git add out
+          git add -A
           git commit -m "job ${{ github.event.inputs.job }}" || true
           git pull --rebase --autostash origin main || true
           git push origin HEAD:main || true
