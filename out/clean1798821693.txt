@@ -1,0 +1,8 @@
+package: name='com.example.hello' versionCode='' versionName='' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'23'
+BUILT /home/runner/work/my-cloud-computer/my-cloud-computer/files/HelloCloud.apk (8619 bytes)
+APK BUILD OK
+-rw-r--r-- 1 runner runner 8619 Jan  1 16:42 HelloCloud.apk
+-rw-r--r-- 1 runner runner 5559 Jan  1 16:42 HelloCloud.apk.idsig
+-rw-r--r-- 1 runner runner   21 Jan  1 16:41 adrian_test.txt
+exit=0
