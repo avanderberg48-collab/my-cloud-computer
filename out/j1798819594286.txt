@@ -1,0 +1,2 @@
+/tmp/cmd.sh: line 1: ./gradlew: No such file or directory
+exit=127
