@@ -1,0 +1,34 @@
+name: run
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: job id
+        required: true
+      cmd:
+        description: command to run
+        required: true
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Execute
+        run: |
+          set +e
+          mkdir -p out
+          printf '%s' "${{ github.event.inputs.cmd }}" > /tmp/cmd.sh
+          bash /tmp/cmd.sh > "out/${{ github.event.inputs.job }}.txt" 2>&1
+          code=$?
+          echo "exit=$code" >> "out/${{ github.event.inputs.job }}.txt"
+      - name: Save result
+        run: |
+          git config user.email "mycloud@users.noreply.github.com"
+          git config user.name "My Cloud"
+          git add out
+          git commit -m "job ${{ github.event.inputs.job }}" || true
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
