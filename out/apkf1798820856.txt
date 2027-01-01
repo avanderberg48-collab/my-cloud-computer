@@ -1,0 +1,19 @@
+step 1/7 resources
+step 2/7 compile java
+step 3/7 dex
+step 4/7 package
+step 5/7 signing key
+step 6/7 align and sign
+step 7/7 verify
+package: name='com.example.hello' versionCode='' versionName='' platformBuildVersionName='14' platformBuildVersionCode='34' compileSdkVersion='34' compileSdkVersionCodename='14'
+sdkVersion:'23'
+BUILT /home/runner/work/my-cloud-computer/my-cloud-computer/files/HelloCloud.apk (8619 bytes)
+APK BUILD OK
+--- inhoud ---
+     2124  2027-01-01 16:28   classes.dex
+      412  2027-01-01 16:28   META-INF/ANDROIDD.SF
+     1229  2027-01-01 16:28   META-INF/ANDROIDD.RSA
+      285  2027-01-01 16:28   META-INF/MANIFEST.MF
+---------                     -------
+     5822                     6 files
+exit=0
