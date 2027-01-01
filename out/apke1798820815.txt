@@ -1,0 +1,20 @@
+step 1/7 resources
+step 2/7 compile java
+step 3/7 dex
+step 4/7 package
+step 5/7 signing key
+Generating 2,048 bit RSA key pair and self-signed certificate (SHA256withRSA) with a validity of 10,000 days
+	for: CN=My Cloud Debug, O=My Cloud, C=ZA
+step 6/7 align and sign
+Exception in thread "main" java.io.FileNotFoundException: files/HelloCloud.apk (No such file or directory)
+	at java.base/java.io.RandomAccessFile.open0(Native Method)
+	at java.base/java.io.RandomAccessFile.open(RandomAccessFile.java:344)
+	at java.base/java.io.RandomAccessFile.<init>(RandomAccessFile.java:259)
+	at java.base/java.io.RandomAccessFile.<init>(RandomAccessFile.java:213)
+	at com.android.apksig.ApkSigner.sign(ApkSigner.java:223)
+	at com.android.apksigner.ApkSignerTool.sign(ApkSignerTool.java:414)
+	at com.android.apksigner.ApkSignerTool.main(ApkSignerTool.java:92)
+APK BUILD FAILED: apksigner
+--- inhoud ---
+unzip:  cannot find or open files/HelloCloud.apk, files/HelloCloud.apk.zip or files/HelloCloud.apk.ZIP.
+exit=0
