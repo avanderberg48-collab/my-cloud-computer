@@ -3,3 +3,6 @@ home/.npm/_cacache/
 home/.local/share/Trash/
 home/.gradle/caches/
 *.tmp
+build/
+.gradle/
+*.idsig
