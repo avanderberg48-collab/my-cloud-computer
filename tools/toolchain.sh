@@ -19,4 +19,12 @@ fi
 export ANDROID_SDK_ROOT="$SDK"
 yes | "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" --licenses >/dev/null 2>&1
 "$SDK/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK" "platform-tools" "build-tools;34.0.0" "platforms;android-34" 2>&1 | tail -3
-ls "$SDK/build-tools/34.0.0/aapt2" "$SDK/platforms/android-34/android.jar" && echo "toolchain ready"
+ls "$SDK/build-tools/34.0.0/aapt2" "$SDK/platforms/android-34/android.jar"
+# browser for logins, forms and downloads
+if ! python3 -c "import playwright" >/dev/null 2>&1; then
+  pip install --quiet --disable-pip-version-check playwright 2>&1 | tail -2
+fi
+if [ ! -d "$HOME/.cache/ms-playwright" ] && [ ! -d /home/runner/.cache/ms-playwright ]; then
+  python3 -m playwright install --with-deps chromium 2>&1 | tail -3
+fi
+echo "toolchain ready"
