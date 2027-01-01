@@ -8,14 +8,26 @@ on:
       cmd_b64:
         description: base64 command
         required: true
+  schedule:
+    - cron: '0 */6 * * *'
 permissions:
   contents: write
+env:
+  HOME: ${{ github.workspace }}/home
 jobs:
   run:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Restore home
+        run: |
+          set +e
+          mkdir -p home files out uploads
+          echo "home kept in the repository"
       - name: Tools
         run: |
           set +e
@@ -23,15 +35,31 @@ jobs:
       - name: Execute
         run: |
           set +e
-          mkdir -p out
           echo "${{ github.event.inputs.cmd_b64 }}" | base64 -d > /tmp/cmd.sh
           bash /tmp/cmd.sh > "out/${{ github.event.inputs.job }}.txt" 2>&1
           echo "exit=$?" >> "out/${{ github.event.inputs.job }}.txt"
-      - name: Save result
+      - name: Keep every file safe
+        if: always()
         run: |
+          set +e
           git config user.email "mycloud@users.noreply.github.com"
           git config user.name "My Cloud"
           git add -A
           git commit -m "job ${{ github.event.inputs.job }}" || true
           git pull --rebase --autostash origin main || true
+          git push origin HEAD:main || true
+  keepalive:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Say hello
+        run: |
+          set +e
+          mkdir -p out files
+          echo "My Cloud woke up and is healthy at $(date -u)" > out/keepalive.txt
+          git config user.email "mycloud@users.noreply.github.com"
+          git config user.name "My Cloud"
+          git add -A
+          git commit -m "keepalive $(date -u)" || true
           git push origin HEAD:main || true
