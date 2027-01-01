@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    import zipfile; f = zipfile.ZipFile("files/downloads/test_blank.apk", "w"); f.writestr("AndroidManifest.xml", "<?xml version=\"1.0\"?><manifest xmlns:android=\"http://schemas.android.com/apk/res/android\" package=\"com.mycloud.testapp\"></manifest>"); f.close(); print("Blank APK created")
+                        ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/zipfile/__init__.py", line 1453, in __init__
+    self.fp = io.open(file, filemode)
+              ~~~~~~~^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'files/downloads/test_blank.apk'
+exit=1
