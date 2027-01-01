@@ -8,6 +8,8 @@ import android.widget.TextView;
 import java.util.Locale;
 
 public class MainActivity extends Activity {
+    private TextToSpeech tts;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -15,7 +17,7 @@ public class MainActivity extends Activity {
         t.setText("Hello from My Cloud");
         t.setTextSize(24);
         setContentView(t);
-        final TextToSpeech tts = new TextToSpeech(this, status -> {
+        tts = new TextToSpeech(this, status -> {
             if (status == TextToSpeech.SUCCESS) {
                 tts.setLanguage(Locale.ENGLISH);
                 tts.speak("Hello from My Cloud", TextToSpeech.QUEUE_FLUSH, null, "hi");
