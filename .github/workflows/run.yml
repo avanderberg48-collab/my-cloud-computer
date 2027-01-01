@@ -46,6 +46,10 @@ jobs:
           set +e
           git config user.email "mycloud@users.noreply.github.com"
           git config user.name "My Cloud"
+          # caches and tool installs stay out of the repository
+          rm -rf home/.cache home/.local home/.npm home/.config home/.gradle home/.android home/.nuget home/.pki
+          git rm -r --cached --quiet home/.cache home/.local home/.npm home/.config home/.gradle home/.android home/.nuget home/.pki >/dev/null 2>&1
+          find . -path ./.git -prune -o -type f -size +60M -print -delete >/dev/null 2>&1
           git add -A
           git commit -m "job ${{ github.event.inputs.job }}" || true
           git pull --rebase origin main || true
