@@ -1,0 +1,3 @@
+disk: /dev/root       145G   59G   86G  41% /
+memory kept: Files uploaded from the phone land here.
+exit=0
