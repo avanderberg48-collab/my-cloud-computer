@@ -1,0 +1,20 @@
+node:internal/modules/cjs/loader:761
+      throw e;
+      ^
+
+Error: Cannot find module '/home/runner/work/my-cloud-computer/my-cloud-computer/live_chat_app/node_modules/engine.io/build/engine.io.js'
+    at createEsmNotFoundErr (node:internal/modules/cjs/loader:1623:15)
+    at finalizeEsmResolution (node:internal/modules/cjs/loader:1612:9)
+    at resolveExports (node:internal/modules/cjs/loader:754:14)
+    at Module._findPath (node:internal/modules/cjs/loader:821:31)
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1569:27)
+    at wrapResolveFilename (node:internal/modules/cjs/loader:1118:27)
+    at defaultResolveImplForCJSLoading (node:internal/modules/cjs/loader:1142:10)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1169:12)
+    at Module._load (node:internal/modules/cjs/loader:1343:5)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19) {
+  code: 'MODULE_NOT_FOUND',
+  path: '/home/runner/work/my-cloud-computer/my-cloud-computer/live_chat_app/node_modules/engine.io'
+}
+
+Node.js v24.24.0
