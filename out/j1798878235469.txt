@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+    from gtts import gTTS; tts = gTTS(text='There are 2 Afrikaans voices available on this computer.', lang='af'); tts.save('files/afrikaans_voices.mp3')
+    ^^^^^^^^^^^^^^^^^^^^^
+ModuleNotFoundError: No module named 'gtts'
+exit=1
