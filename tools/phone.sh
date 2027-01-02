@@ -83,7 +83,14 @@ start() {
 
 case "${1:-start}" in
   start) start ;;
-  stop) "$ADB" emu kill >/dev/null 2>&1 || true; say "phone stopped" ;;
+  stop)
+    "$ADB" emu kill >/dev/null 2>&1 || true
+    sleep 2
+    pkill -f qemu-system >/dev/null 2>&1 || true
+    pkill -f "emulator -avd" >/dev/null 2>&1 || true
+    "$ADB" kill-server >/dev/null 2>&1 || true
+    say "PHONE STOPPED"
+    ;;
   install)
     apk="${2:?give the apk path}"
     "$ADB" install -r -g "$apk" 2>&1 | tail -3
