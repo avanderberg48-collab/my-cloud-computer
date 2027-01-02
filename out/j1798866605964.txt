@@ -1,0 +1,7 @@
+warzone2100:
+  Installed: (none)
+  Candidate: 4.7.0-1
+  Version table:
+     4.7.0-1 500
+        500 mirror+file:/etc/apt/apt-mirrors.txt resolute/universe amd64v3 Packages
+exit=0
