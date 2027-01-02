@@ -1,0 +1,7 @@
+KVM toestel:
+crw-rw---- 1 root kvm 10, 232 Jan  2 08:28 /dev/kvm
+Virtualisering in CPU:
+8
+Android toestelle:
+ls: cannot access '/dev/bus/usb': No such file or directory
+exit=0
