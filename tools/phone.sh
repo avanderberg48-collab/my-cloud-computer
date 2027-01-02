@@ -4,6 +4,7 @@
 set -u
 SDK="${ANDROID_SDK_ROOT:-/home/runner/android-sdk}"
 export ANDROID_SDK_ROOT="$SDK"
+export ANDROID_HOME="$SDK"
 IMAGE="system-images;android-30;google_apis;x86_64"
 AVD="mycloudphone"
 EMU="$SDK/emulator/emulator"
@@ -26,6 +27,10 @@ ensure_parts() {
 
 ensure_avd() {
   mkdir -p "$ANDROID_AVD_HOME"
+  cfg="$ANDROID_AVD_HOME/$AVD.avd/config.ini"
+  if [ -f "$cfg" ]; then
+    sed -i "s|^image.sysdir.1=.*|image.sysdir.1=$SDK/system-images/android-30/google_apis/x86_64/|" "$cfg"
+  fi
   if [ ! -f "$ANDROID_AVD_HOME/$AVD.ini" ]; then
     say "creating the virtual phone"
     echo no | avdmanager create avd -n "$AVD" -k "$IMAGE" --force --abi x86_64 2>&1 | tail -3
@@ -51,7 +56,7 @@ start() {
   else
     say "starting the phone"
     nohup "$EMU" -avd "$AVD" -no-window -no-audio -no-boot-anim -no-snapshot \
-      -gpu swiftshader_indirect -netdelay none -netspeed full > /tmp/phone.log 2>&1 &
+      -sysdir "$SDK/system-images/android-30/google_apis/x86_64" -gpu swiftshader_indirect -netdelay none -netspeed full > /tmp/phone.log 2>&1 &
     disown || true
   fi
   "$ADB" start-server >/dev/null 2>&1
