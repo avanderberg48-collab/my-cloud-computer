@@ -1,0 +1,2 @@
+cat: live_chat_app/tunnel.log: No such file or directory
+exit=1
