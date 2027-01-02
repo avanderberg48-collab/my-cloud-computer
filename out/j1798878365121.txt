@@ -1,0 +1,14 @@
+Collecting gTTS
+  Downloading gTTS-2.5.4-py3-none-any.whl.metadata (4.1 kB)
+Requirement already satisfied: requests<3,>=2.27 in /usr/lib/python3/dist-packages (from gTTS) (2.32.5)
+Requirement already satisfied: click<8.2,>=7.1 in /usr/lib/python3/dist-packages (from gTTS) (8.1.8)
+Requirement already satisfied: chardet>=3.0.2 in /usr/lib/python3/dist-packages (from requests<3,>=2.27->gTTS) (5.2.0)
+Requirement already satisfied: idna<4,>=2.5 in /usr/lib/python3/dist-packages (from requests<3,>=2.27->gTTS) (3.11)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /usr/lib/python3/dist-packages (from requests<3,>=2.27->gTTS) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in /usr/lib/python3/dist-packages (from requests<3,>=2.27->gTTS) (2026.1.4)
+Downloading gTTS-2.5.4-py3-none-any.whl (29 kB)
+Installing collected packages: gTTS
+  WARNING: The script gtts-cli is installed in '/home/runner/work/my-cloud-computer/my-cloud-computer/home/.local/bin' which is not on PATH.
+  Consider adding this directory to PATH or, if you prefer to suppress this warning, use --no-warn-script-location.
+Successfully installed gTTS-2.5.4
+exit=0
