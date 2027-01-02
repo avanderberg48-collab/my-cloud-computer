@@ -1,0 +1,9 @@
+audacity - fast, cross-platform audio editor
+blender - Very fast and versatile 3D modeller/renderer
+gimp - GNU Image Manipulation Program
+gnome-games - games for the GNOME desktop
+kdenlive - non-linear video editor
+minetest - transitional package
+obs-studio - recorder and streamer for live video content
+supertuxkart - 3D arcade racer with a variety of characters, tracks, and modes to play
+exit=0
