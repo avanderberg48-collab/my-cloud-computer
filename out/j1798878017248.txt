@@ -1,0 +1,5 @@
+espeak: None
+espeak-ng: None
+festival: None
+gtts: None
+exit=0
