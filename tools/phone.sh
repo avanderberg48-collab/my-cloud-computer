@@ -52,6 +52,7 @@ start() {
     say "starting the phone"
     nohup "$EMU" -avd "$AVD" -no-window -no-audio -no-boot-anim -no-snapshot \
       -gpu swiftshader_indirect -netdelay none -netspeed full > /tmp/phone.log 2>&1 &
+    disown || true
   fi
   "$ADB" start-server >/dev/null 2>&1
   "$ADB" wait-for-device
