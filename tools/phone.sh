@@ -55,7 +55,7 @@ start() {
     disown || true
   fi
   "$ADB" start-server >/dev/null 2>&1
-  "$ADB" wait-for-device
+  timeout 300 "$ADB" wait-for-device || true
   n=0
   while [ $n -lt 40 ]; do
     b=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
@@ -65,12 +65,12 @@ start() {
   b=$("$ADB" shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')
   if [ "$b" != "1" ]; then
     say "PHONE FAILED: the phone did not finish booting"
-    tail -12 /tmp/phone.log 2>&1
+    tail -25 /tmp/phone.log 2>&1; echo "--- adb ---"; "$ADB" devices 2>&1
     exit 1
   fi
   "$ADB" root >/dev/null 2>&1 || true
   sleep 3
-  "$ADB" wait-for-device
+  timeout 300 "$ADB" wait-for-device || true
   who=$("$ADB" shell id 2>/dev/null | tr -d '\r')
   say "phone ready: $who"
   say "android $("$ADB" shell getprop ro.build.version.release | tr -d '\r'), sdk $("$ADB" shell getprop ro.build.version.sdk | tr -d '\r')"

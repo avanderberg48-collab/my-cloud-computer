@@ -28,6 +28,11 @@ jobs:
           set +e
           mkdir -p home files out uploads
           echo "home kept in the repository"
+      - name: Cache the phone and APK tools
+        uses: actions/cache@v4
+        with:
+          path: /home/runner/android-sdk
+          key: android-sdk-v1
       - name: Tools
         run: |
           set +e
